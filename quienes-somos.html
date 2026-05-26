@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiénes Somos — Fundación Dr. Edmond Locard</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@300;400;500;600;700&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="global.css">
+
+  <style>
+    /* ─── PAGE HERO (interior) ───────────────────────────── */
+    .page-hero {
+      min-height: 44vh;
+      background: var(--dark-gunmetal);
+      background-image: url('hero-bg.png');
+      background-size: cover; background-position: center;
+      display: flex; align-items: flex-end;
+      position: relative; overflow: hidden;
+      padding: 120px 5% 64px;
+    }
+    .page-hero::before {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(90deg, rgba(8,14,24,0.97) 40%, rgba(8,14,24,0.55) 100%);
+      z-index: 1;
+    }
+    .page-hero-pattern {
+      position: absolute; inset: 0; opacity: 0.04; z-index: 2;
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='60' height='60' fill='none'/%3E%3Cpath d='M0 60 L60 0' stroke='%23ffffff' stroke-width='0.5'/%3E%3C/svg%3E");
+      background-size: 60px 60px;
+    }
+    .page-hero-line {
+      position: absolute; left: 0; right: 0; bottom: 0; height: 4px; z-index: 3;
+      background: linear-gradient(90deg, var(--red) 0%, var(--police-blue) 60%, transparent 100%);
+    }
+    .page-hero::after {
+      content: ''; position: absolute; left: 5%; top: 20%; bottom: 20%;
+      width: 3px; z-index: 3;
+      background: linear-gradient(180deg, transparent, var(--red) 30%, var(--red) 70%, transparent);
+    }
+    .page-hero-content {
+      position: relative; z-index: 3; max-width: 720px; padding-left: 28px;
+    }
+    .page-hero-content .hero-eyebrow {
+      font-size: 13px; font-weight: 700; letter-spacing: 0.32em;
+      text-transform: uppercase; color: var(--red-bright);
+      margin-bottom: 20px; display: flex; align-items: center; gap: 14px;
+    }
+    .page-hero-content .hero-eyebrow::before {
+      content: ''; display: block; width: 44px; height: 2px; background: var(--red);
+    }
+    .page-hero-content h1 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: clamp(46px, 7vw, 80px);
+      font-weight: 700; line-height: 0.95;
+      letter-spacing: 0.02em; text-transform: uppercase;
+      color: var(--white); margin-bottom: 0;
+    }
+    .page-hero-content h1 span {
+      display: block; font-size: clamp(16px, 2.2vw, 26px);
+      font-weight: 400; letter-spacing: 0.22em;
+      color: rgba(255,255,255,0.4); margin-bottom: 8px;
+    }
+    .hero-redline {
+      display: block; width: 90px; height: 4px;
+      background: var(--red); margin: 18px 0 0;
+    }
+
+    /* ─── INTRO (Fundación nace) ──────────────────────────── */
+    .intro-section {
+      background: var(--off-white);
+      padding: 80px 5%;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start;
+    }
+    .intro-left {}
+    .intro-right {
+      padding-top: 8px;
+    }
+    .intro-body {
+      font-size: 18px; color: var(--granite-gray);
+      line-height: 1.95; font-weight: 300; text-align: justify;
+      margin-bottom: 24px;
+    }
+    .intro-body + .intro-body { margin-top: 0; }
+    .intro-highlight {
+      border-left: 4px solid var(--red);
+      background: rgba(26,111,196,0.05);
+      padding: 22px 24px;
+      font-size: 16px; color: var(--dark-gunmetal);
+      font-weight: 400; line-height: 1.85;
+      margin-top: 8px;
+    }
+
+    /* ─── IDENTIDAD / ENFOQUE ─────────────────────────────── */
+    .identity-section {
+      background: var(--dark-gunmetal);
+      color: var(--white);
+      padding: 80px 5%;
+    }
+    .identity-section .section-eyebrow { color: var(--red-bright); }
+    .identity-section .section-eyebrow::before { background: var(--red-bright); }
+    .identity-section .section-title { color: var(--white); }
+    .identity-inner {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 60px;
+      margin-top: 56px; align-items: start;
+    }
+    .identity-text {
+      font-size: 17px; color: rgba(255,255,255,0.65);
+      line-height: 1.9; font-weight: 300; text-align: justify;
+      margin-bottom: 20px;
+    }
+    .identity-badge {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.26em;
+      text-transform: uppercase; color: var(--red-bright);
+      border: 1px solid var(--red); padding: 10px 18px;
+      margin-top: 12px;
+    }
+    .identity-badge::before {
+      content: ''; display: block; width: 24px; height: 2px; background: var(--red);
+    }
+    .identity-pillars {
+      display: flex; flex-direction: column; gap: 2px;
+    }
+    .identity-pillar {
+      display: flex; align-items: center; gap: 18px;
+      padding: 18px 22px;
+      border: 1px solid rgba(255,255,255,0.07);
+      background: rgba(255,255,255,0.03);
+      transition: background 0.25s;
+    }
+    .identity-pillar:hover { background: rgba(255,255,255,0.07); }
+    .identity-pillar-icon {
+      width: 38px; height: 38px; flex-shrink: 0;
+      border: 1.5px solid var(--red);
+      display: flex; align-items: center; justify-content: center;
+    }
+    .identity-pillar-icon svg { width: 18px; height: 18px; stroke: var(--red); fill: none; stroke-width: 1.5; }
+    .identity-pillar-text strong {
+      display: block;
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 15px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.1em;
+      color: var(--white); margin-bottom: 2px;
+    }
+    .identity-pillar-text span {
+      font-size: 13px; color: rgba(255,255,255,0.45); font-weight: 300;
+    }
+
+    /* ─── MISIÓN Y VISIÓN ─────────────────────────────────── */
+    .mv-section { background: var(--off-white); padding: 80px 5%; }
+    .mv-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 28px;
+      margin-top: 56px;
+    }
+    .mv-card {
+      border-left: 4px solid var(--red);
+      background: rgba(26,111,196,0.04);
+      padding: 32px 30px;
+    }
+    .mv-card-num {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.3em;
+      color: var(--red); text-transform: uppercase; margin-bottom: 12px;
+    }
+    .mv-card h3 {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 26px; font-weight: 700;
+      text-transform: uppercase; letter-spacing: 0.06em;
+      color: var(--dark-gunmetal); margin-bottom: 14px;
+    }
+    .mv-card p {
+      font-size: 15px; color: var(--granite-gray);
+      line-height: 1.9; font-weight: 300; text-align: justify;
+    }
+
+    /* ─── OBJETIVOS ───────────────────────────────────────── */
+    .objectives-section {
+      background: var(--yankees-blue);
+      padding: 80px 5%;
+    }
+    .objectives-section .section-eyebrow { color: var(--red-bright); }
+    .objectives-section .section-eyebrow::before { background: var(--red-bright); }
+    .objectives-section .section-title { color: var(--white); }
+    .objectives-lead {
+      font-size: 17px; color: rgba(255,255,255,0.58);
+      max-width: 640px; line-height: 1.9; font-weight: 300;
+      margin-top: 6px;
+    }
+    .objectives-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr);
+      gap: 2px; margin-top: 48px;
+      background: rgba(255,255,255,0.04);
+    }
+    .obj-item {
+      display: flex; gap: 18px; align-items: flex-start;
+      padding: 24px 26px;
+      border: 1px solid rgba(255,255,255,0.06);
+      background: transparent;
+      transition: background 0.25s;
+      position: relative; overflow: hidden;
+    }
+    .obj-item::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: var(--red); transform: scaleX(0); transition: transform 0.3s; transform-origin: left;
+    }
+    .obj-item:hover { background: rgba(255,255,255,0.05); }
+    .obj-item:hover::before { transform: scaleX(1); }
+    .obj-num {
+      font-family: 'Barlow Condensed', sans-serif;
+      font-size: 28px; font-weight: 700;
+      color: var(--red); line-height: 1; flex-shrink: 0;
+      min-width: 36px;
+    }
+    .obj-text {
+      font-size: 14px; color: rgba(255,255,255,0.65);
+      line-height: 1.8; font-weight: 300; padding-top: 4px;
+    }
+
+    /* ─── EQUIPO ─────────────────────────────────────────── */
+    .team-section { background: var(--off-white); }
+
+    /* ─── RESPONSIVE ──────────────────────────────────────── */
+    @media (max-width: 900px) {
+      .intro-section { grid-template-columns: 1fr; gap: 36px; }
+      .identity-inner { grid-template-columns: 1fr; gap: 40px; }
+      .mv-grid { grid-template-columns: 1fr; }
+      .objectives-grid { grid-template-columns: 1fr; }
+      .page-hero::after { display: none; }
+      .page-hero-content { padding-left: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── NAV ─────────────────────────────────────────────── -->
+  <nav>
+    <a href="index.html" class="nav-logo">
+      <img src="logo.png" alt="Fundación Locard" class="logo-img">
+    </a>
+    <ul class="nav-links">
+      <li><a href="index.html#mision">Misión</a></li>
+      <li><a href="index.html#programas">Programas</a></li>
+      <li><a href="index.html#equipo">Equipo</a></li>
+      <li><a href="index.html#contacto" class="nav-cta">Contacto</a></li>
+    </ul>
+  </nav>
+
+  <!-- ─── PAGE HERO ─────────────────────────────────────────── -->
+  <section class="page-hero">
+    <div class="page-hero-pattern"></div>
+    <div class="page-hero-content">
+      <div class="hero-eyebrow">Fundación Dr. Edmond Locard</div>
+      <h1>
+        <span>Nuestra institución</span>
+        Quiénes<br>somos
+      </h1>
+      <span class="hero-redline"></span>
+    </div>
+    <div class="page-hero-line"></div>
+  </section>
+
+  <!-- ─── INTRO ─────────────────────────────────────────────── -->
+  <section class="intro-section">
+    <div class="intro-left">
+      <div class="section-eyebrow">Nuestra historia</div>
+      <h2 class="section-title">Una fundación con propósito</h2>
+      <span class="section-redline"></span>
+      <p class="intro-body">
+        La Fundación Dr. Edmond Locard nace con el propósito de consolidar un espacio institucional dedicado a la promoción de las ciencias forenses, la investigación aplicada, la formación especializada y la asistencia a la comunidad.
+      </p>
+      <p class="intro-body">
+        Nuestra propuesta integra el rigor técnico-científico con una fuerte vocación académica y social. Entendemos que las ciencias criminalísticas, criminológicas y forenses no solo deben aportar al esclarecimiento de los hechos, sino también contribuir a la prevención, la capacitación, la concientización y la contención de personas afectadas por distintas problemáticas.
+      </p>
+      <div class="intro-highlight">
+        Trabajamos para construir una institución moderna, sólida y comprometida, capaz de articular conocimiento, experiencia profesional, desarrollo académico y servicio a la sociedad.
+      </div>
+    </div>
+    <div class="intro-right">
+      <div class="section-eyebrow">Perfil académico y compromiso social</div>
+      <h2 class="section-title" style="font-size: clamp(28px, 3.5vw, 44px);">Una visión<br>integradora</h2>
+      <span class="section-redline"></span>
+      <p class="intro-body">
+        Impulsamos una visión institucional que une formación, investigación, asistencia y vinculación interinstitucional. Nuestro objetivo es generar un espacio de referencia para profesionales, estudiantes, organismos públicos, instituciones privadas y ciudadanos que buscan respuestas serias, capacitaciones de calidad y acompañamiento técnico-científico.
+      </p>
+      <p class="intro-body">
+        La Fundación proyecta una impronta académica clara, orientada a la producción y difusión de conocimiento, la capacitación continua y el fortalecimiento profesional en áreas forenses, criminalísticas y criminológicas.
+      </p>
+    </div>
+  </section>
+
+  <!-- ─── IDENTIDAD / ENFOQUE ───────────────────────────────── -->
+  <section class="identity-section">
+    <div class="section-eyebrow">Identidad institucional</div>
+    <h2 class="section-title">Nuestro enfoque</h2>
+    <div class="identity-inner">
+      <div>
+        <p class="identity-text">
+          Somos una institución de perfil técnico-científico con vocación académica y social, orientada a la producción y difusión de conocimiento en ciencias criminalísticas, criminológicas y forenses.
+        </p>
+        <p class="identity-text">
+          Articulamos saberes, experiencias y recursos para generar respuestas concretas frente a problemáticas complejas, aportando rigor metodológico y compromiso ético en cada área de acción.
+        </p>
+        <div class="identity-badge">Fundación Dr. Edmond Locard</div>
+      </div>
+      <div class="identity-pillars">
+        <div class="identity-pillar">
+          <div class="identity-pillar-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <div class="identity-pillar-text">
+            <strong>Formación</strong>
+            <span>Capacitación especializada de calidad</span>
+          </div>
+        </div>
+        <div class="identity-pillar">
+          <div class="identity-pillar-icon">
+            <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+          </div>
+          <div class="identity-pillar-text">
+            <strong>Investigación</strong>
+            <span>Producción de conocimiento aplicado</span>
+          </div>
+        </div>
+        <div class="identity-pillar">
+          <div class="identity-pillar-icon">
+            <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <div class="identity-pillar-text">
+            <strong>Asistencia</strong>
+            <span>Acompañamiento a víctimas y comunidad</span>
+          </div>
+        </div>
+        <div class="identity-pillar">
+          <div class="identity-pillar-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+          </div>
+          <div class="identity-pillar-text">
+            <strong>Vinculación interinstitucional</strong>
+            <span>Redes con organismos públicos y privados</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── MISIÓN Y VISIÓN ───────────────────────────────────── -->
+  <section class="mv-section">
+    <div class="section-eyebrow">Misión y Visión</div>
+    <h2 class="section-title">Hacia dónde vamos</h2>
+    <span class="section-redline"></span>
+    <div class="mv-grid">
+      <div class="mv-card">
+        <div class="mv-card-num">01 — Misión</div>
+        <h3>Nuestra Misión</h3>
+        <p>Promover el desarrollo científico, académico y social de las ciencias criminalísticas, criminológicas y forenses, fomentando la investigación, la capacitación, la asistencia técnica y la contención de víctimas, con especial atención a la violencia de género, el feminicidio y otras problemáticas de alto impacto social.</p>
+      </div>
+      <div class="mv-card">
+        <div class="mv-card-num">02 — Visión</div>
+        <h3>Nuestra Visión</h3>
+        <p>Ser una institución de referencia a nivel provincial, nacional e internacional en materia de formación, investigación, asistencia y extensión, contribuyendo al fortalecimiento del campo forense y a la construcción de respuestas integrales frente a problemáticas complejas.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── OBJETIVOS ─────────────────────────────────────────── -->
+  <section class="objectives-section">
+    <div class="section-eyebrow">Nuestros objetivos</div>
+    <h2 class="section-title">Compromisos<br>institucionales</h2>
+    <p class="objectives-lead">Promover acciones concretas en materia de asesoramiento técnico-científico, formación, investigación y asistencia social, orientadas al fortalecimiento de las ciencias forenses y al acompañamiento de víctimas y familiares.</p>
+
+    <div class="objectives-grid">
+      <div class="obj-item">
+        <div class="obj-num">01</div>
+        <div class="obj-text">Promover y desarrollar actividades de asesoramiento técnico-científico, asistencia y contención a víctimas de violencia de género.</div>
+      </div>
+      <div class="obj-item">
+        <div class="obj-num">02</div>
+        <div class="obj-text">Impulsar investigaciones sobre violencia de género, feminicidio y otras problemáticas vinculadas a la victimología.</div>
+      </div>
+      <div class="obj-item">
+        <div class="obj-num">03</div>
+        <div class="obj-text">Desarrollar acciones de asistencia y acompañamiento a víctimas y familiares de víctimas de delitos.</div>
+      </div>
+      <div class="obj-item">
+        <div class="obj-num">04</div>
+        <div class="obj-text">Promover el estudio y desarrollo de las ciencias criminalísticas, criminológicas y forenses en general.</div>
+      </div>
+      <div class="obj-item">
+        <div class="obj-num">05</div>
+        <div class="obj-text">Organizar cursos, seminarios, jornadas, charlas, conferencias y actividades de actualización profesional.</div>
+      </div>
+      <div class="obj-item">
+        <div class="obj-num">06</div>
+        <div class="obj-text">Publicar materiales académicos y de divulgación, tales como libros, revistas, cartillas y contenidos audiovisuales.</div>
+      </div>
+      <div class="obj-item">
+        <div class="obj-num">07</div>
+        <div class="obj-text">Promover la creación de laboratorios, gabinetes y espacios técnicos al servicio de la comunidad.</div>
+      </div>
+      <div class="obj-item">
+        <div class="obj-num">08</div>
+        <div class="obj-text">Brindar asesoramiento profesional al sector público y privado.</div>
+      </div>
+      <div class="obj-item">
+        <div class="obj-num">09</div>
+        <div class="obj-text">Generar vínculos con instituciones afines a nivel municipal, provincial, nacional e internacional.</div>
+      </div>
+      <div class="obj-item">
+        <div class="obj-num">10</div>
+        <div class="obj-text">Gestionar recursos y financiamiento para proyectos de investigación científica, sociales y culturales.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── EQUIPO ────────────────────────────────────────────── -->
+  <section class="team-section" id="equipo">
+    <div class="section-eyebrow">Quiénes somos</div>
+    <h2 class="section-title">Nuestro equipo</h2>
+    <span class="section-redline"></span>
+
+    <div class="team-grid">
+
+      <!-- Autoridades -->
+      <div class="team-card">
+        <div class="team-avatar">ME</div>
+        <h3>Ebber, Marcelo Fernando</h3>
+        <div class="role">Presidente</div>
+        <p>Responsable de la conducción institucional de la Fundación Dr. Edmond Locard, liderando su desarrollo académico, científico y social.</p>
+      </div>
+
+      <div class="team-card">
+        <div class="team-avatar">CP</div>
+        <h3>Párraga, Carlos Daniel</h3>
+        <div class="role">Tesorero</div>
+        <p>A cargo de la gestión financiera y patrimonial de la Fundación, garantizando la transparencia y sostenibilidad institucional.</p>
+      </div>
+
+      <!-- Consultores externos -->
+      <div class="team-card">
+        <div class="team-avatar">DD</div>
+        <h3>Delfin, Daniel</h3>
+        <div class="role">Consultor externo</div>
+        <p>Aporta experiencia técnica y científica como consultor externo de la Fundación, contribuyendo al desarrollo de sus actividades y programas.</p>
+      </div>
+
+      <div class="team-card">
+        <div class="team-avatar">PC</div>
+        <h3>Puertas Costanzo, Florencia</h3>
+        <div class="role">Consultor externo</div>
+        <p>Consultora externa con especialización en ciencias forenses, brindando asesoramiento técnico a los proyectos e iniciativas institucionales.</p>
+      </div>
+
+      <div class="team-card">
+        <div class="team-avatar">FF</div>
+        <h3>Ferrero, Franco Daniel</h3>
+        <div class="role">Consultor externo</div>
+        <p>Profesional consultor externo que colabora con la Fundación en áreas de su especialidad forense y criminalística.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ─── CTA / DONACIÓN ───────────────────────────────────── -->
+  <div class="donation-section">
+    <div class="donation-text">
+      <h2>Sumate a la causa</h2>
+      <p>Tu apoyo hace posible la investigación, la formación y la asistencia a quienes más lo necesitan.</p>
+    </div>
+    <a href="index.html#contacto" class="btn-donate">Contactanos</a>
+  </div>
+
+  <!-- ─── CONTACTO ──────────────────────────────────────────── -->
+  <section class="contact-section" id="contacto">
+    <div class="section-eyebrow">Contacto</div>
+    <h2 class="section-title">Hablemos</h2>
+    <div class="contact-list" style="margin-top: 28px;">
+      <div class="contact-detail">
+        <div class="contact-icon contact-icon--mail">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#e74c3c" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <div class="contact-detail-text">
+          <span>Email</span>
+          <strong>intercrimsalta@gmail.com</strong>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-icon contact-icon--wa">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#25D366" stroke-width="1.8"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        </div>
+        <div class="contact-detail-text">
+          <span>WhatsApp</span>
+          <strong>+54 9 3872 20-4914</strong>
+        </div>
+      </div>
+      <div class="contact-detail">
+        <div class="contact-icon contact-icon--loc">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#3498db" stroke-width="1.8"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div class="contact-detail-text">
+          <span>Dirección</span>
+          <strong>Alvarado 1185, Oficina 1 — Salta</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── WhatsApp flotante ──────────────────────────────────── -->
+  <a href="https://wa.me/5493872204914" target="_blank" class="wa-float" title="Contactar por WhatsApp">
+    <svg viewBox="0 0 24 24" fill="white" width="28" height="28"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+
+  <!-- ─── FOOTER ─────────────────────────────────────────────── -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div>
+          <img src="logo.png" alt="Fundación Locard" style="height:60px; width:auto; opacity:0.85;">
+        </div>
+        <p>Formamos profesionales con rigor científico y compromiso ético para fortalecer el sistema de justicia argentino.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Institución</h4>
+        <ul>
+          <li><a href="index.html#mision">Misión y Visión</a></li>
+          <li><a href="index.html#programas">Programas</a></li>
+          <li><a href="#equipo">Equipo</a></li>
+          <li><a href="index.html#contacto">Contacto</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Contacto</h4>
+        <ul>
+          <li><a href="mailto:intercrimsalta@gmail.com">intercrimsalta@gmail.com</a></li>
+          <li><a href="mailto:contacto@intercrim.com.ar">contacto@intercrim.com.ar</a></li>
+          <li><a href="http://wa.me/5493872204914">+54 9 3872 20-4914</a></li>
+          <li><a href="#">Alvarado 1185, Oficina 1 — Salta</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Redes sociales</h4>
+        <div class="social-list">
+          <a href="https://www.facebook.com/INTERCRIM-1403072039948015" target="_blank" class="social-row">
+            <div class="social-icon ic-fb">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4267B2" stroke-width="2.5"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </div>
+            <span>Facebook</span>
+          </a>
+          <a href="https://instagram.com/intercrim" target="_blank" class="social-row">
+            <div class="social-icon ic-ig">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#C13584" stroke-width="2.5"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </div>
+            <span>Instagram</span>
+          </a>
+          <a href="https://youtube.com/channel/UCfpaOEGgLULmJSFErJN5Z4Q" target="_blank" class="social-row">
+            <div class="social-icon ic-yt">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FF0000" stroke-width="2.5"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.95-1.96C18.88 4 12 4 12 4s-6.88 0-8.59.46a2.78 2.78 0 0 0-1.95 1.96A29 29 0 0 0 1 12a29 29 0 0 0 .46 5.58A2.78 2.78 0 0 0 3.41 19.6C5.12 20 12 20 12 20s6.88 0 8.59-.46a2.78 2.78 0 0 0 1.95-1.95A29 29 0 0 0 23 12a29 29 0 0 0-.46-5.58z"/><polygon points="9.75 15.02 15.5 12 9.75 8.98 9.75 15.02" fill="#FF0000" stroke="none"/></svg>
+            </div>
+            <span>YouTube</span>
+          </a>
+          <a href="https://intercrim.com.ar" target="_blank" class="social-row">
+            <div class="social-icon ic-web">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#3C4E5F" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            </div>
+            <span>intercrim.com.ar</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2026 Fundación Dr. Edmond Locard · Grupo Soluciones Tecnológicas</p>
+      <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
+        <a href="/terminos-y-condiciones" style="font-size:12px; color:rgba(255,255,255,0.4); text-decoration:none;">Términos y condiciones</a>
+        <span style="color:rgba(255,255,255,0.2);">·</span>
+        <a href="/politica-de-privacidad" style="font-size:12px; color:rgba(255,255,255,0.4); text-decoration:none;">Política de privacidad</a>
+        <span style="color:rgba(255,255,255,0.2);">·</span>
+        <a href="http://qr.afip.gob.ar/?qr=30-71195425-9" target="_blank" rel="noreferrer" style="font-size:12px; color:rgba(255,255,255,0.4); text-decoration:none;">Datos Fiscales AFIP</a>
+      </div>
+      <a href="https://intercrim.com.ar" target="_blank">intercrim.com.ar</a>
+    </div>
+  </footer>
+
+</body>
+</html>
