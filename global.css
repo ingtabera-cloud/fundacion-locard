@@ -301,6 +301,13 @@ section { padding: 100px 5%; }
 @media (max-width: 1100px) {
   .programs-grid { grid-template-columns: repeat(3, 1fr); }
 }
+@media (max-width: 820px) {
+  .programs-grid { grid-template-columns: repeat(2, 1fr); }
+  .program-card h3 { letter-spacing: 0.02em; }
+}
+@media (max-width: 620px) {
+  .programs-grid { grid-template-columns: 1fr; }
+}
 
 /* ─── EQUIPO ─────────────────────────────────────────── */
 .team-section { background: var(--off-white); }
